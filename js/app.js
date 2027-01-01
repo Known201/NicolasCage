@@ -50,23 +50,33 @@ export class App extends EventTarget {
   get list() { return [...this.items].sort((a, b) => b.started_at - a.started_at); }
   find(id) { return this.items.find((x) => x.id === id); }
 
-  /** 한 번 누르면 바로 단축어로 갑니다. 저장은 맡겨만 두고 기다리지 않습니다. */
-  start({ trial = false, log = true } = {}) {
+  /** 단축어로 넘어가지 못했을 때만 부릅니다. */
+  stuck(ms, then) {
     let left = false;
     const gone = () => { if (document.visibilityState === 'hidden') left = true; };
     document.addEventListener('visibilitychange', gone);
+    setTimeout(() => { if (!left && !this.phone.stays) this.toast(t('no_open'), { label: t('setup'), go: 'setup' }); }, 5000);
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', gone);
+      if (!left && !this.phone.stays) then?.();
+    }, ms);
+  }
+
+  /** 한 번 누르면 바로 단축어로 갑니다. 저장은 맡겨만 두고 기다리지 않습니다. */
+  start({ trial = false } = {}) {
     const x = { id: `start-${Date.now()}`, kind: 'start', started_at: Math.floor(Date.now() / 1000) };
-    if (log && !trial) {
+    this.stuck(30000, () => this.remove(x.id)); // 단축어로 넘어가지 않았으니 녹음도 시작되지 않았습니다
+    if (!trial) {
       this.items.push(x);
       this.save(x);
     }
     this.phone.run();
     this.changed();
-    setTimeout(() => { if (!left && !this.phone.stays) this.toast(t('no_open'), { label: t('setup'), go: 'setup' }); }, 5000);
-    setTimeout(() => {
-      document.removeEventListener('visibilitychange', gone);
-      if (!left && !this.phone.stays) this.remove(x.id); // 단축어로 넘어가지 않았으니 녹음도 시작되지 않았습니다
-    }, 30000);
+  }
+
+  finish() {
+    this.stuck(6000);
+    this.phone.finish();
   }
 
   async bring() {

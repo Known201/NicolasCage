@@ -108,7 +108,7 @@ export class Views {
   }
 
   async late() {
-    if (await ask(t('late'), t('late_body'), t('late_go'))) this.app.start({ log: false });
+    if (await ask(t('late'), t('late_body'), t('late_go'))) this.app.finish();
   }
 
   // ---------- 회의 하나 ----------

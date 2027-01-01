@@ -1,5 +1,5 @@
 /** 화면 파일을 아이폰에 담아 두어 인터넷이 없어도 열립니다. 화면 파일 말고는 아무것도 다루지 않습니다. */
-const VERSION = 'a2e5e46c'; // make.py가 파일 내용으로 만든 값을 넣습니다
+const VERSION = 'd612494f'; // make.py가 파일 내용으로 만든 값을 넣습니다
 const FILES = ['', 'app.css', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'js/app.js', 'js/i18n.js', 'js/main.js', 'js/name.js', 'js/parse.js', 'js/phone.js', 'js/sheet.js', 'js/store.js', 'js/util.js', 'js/views.js'];
 const CACHE = `nicolascage-${VERSION}`;
 const ROOT = new URL('./', location.href).href;

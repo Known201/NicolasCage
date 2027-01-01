@@ -3,10 +3,13 @@ import { NAME } from './name.js';
 
 // encodeURIComponent는 작은따옴표를 그대로 둡니다. 주소에서 잘리지 않게 직접 바꿉니다
 export const RUN = 'shortcuts://run-shortcut?name=' + encodeURIComponent(NAME).replaceAll("'", '%27');
+/** 녹음 없이 밀린 회의만 마무리. 넘기는 글은 source/build.py의 FINISH와 같아야 합니다 */
+export const FINISH = `${RUN}&input=text&text=finish`;
 const APPS = { notes: 'mobilenotes://', files: 'shareddocuments://' };
 
 export const phone = {
   run() { location.href = RUN; },
+  finish() { location.href = FINISH; },
   open(app) { location.href = APPS[app]; },
   copy: (text) => navigator.clipboard.writeText(text),
   /** 파일 앱에서 고른 글 파일들 [{name, text}]. 고르지 않으면 빈 목록 */
